@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <!-- Row 1: YZ monogram + code brackets + network nodes -->
+    <g transform="translate(24 24) rotate(-14)">
+      <path d="M0 0 L10 14 L20 0 M10 14 L10 26" />
+      <path d="M26 0 L44 0 L26 26 L44 26" />
+    </g>
+    <g transform="translate(136 30) rotate(-14)">
+      <path d="M12 2 L2 12 L12 22" />
+      <path d="M24 0 L18 24" />
+      <path d="M30 2 L40 12 L30 22" />
+    </g>
+
+    <!-- Row 2: Network nodes + YZ monogram -->
+    <g transform="translate(76 106) rotate(-14)">
+      <circle cx="8" cy="12" r="4" />
+      <circle cx="34" cy="4" r="4" />
+      <circle cx="34" cy="22" r="4" />
+      <path d="M12 11 L30 5 M12 13 L30 21 M34 8 L34 18" />
+    </g>
+    <g transform="translate(182 112) rotate(-14)">
+      <rect x="0" y="2" width="32" height="22" rx="4" />
+      <path d="M8 10 L13 14 L8 18 M17 18 L24 18" />
+    </g>
+
+    <!-- Row 3: Terminal + YZ monogram -->
+    <g transform="translate(18 176) rotate(-14)">
+      <rect x="0" y="2" width="32" height="22" rx="4" />
+      <path d="M8 10 L13 14 L8 18 M17 18 L24 18" />
+    </g>
+    <g transform="translate(128 182) rotate(-14)">
+      <path d="M0 0 L10 14 L20 0 M10 14 L10 26" />
+      <path d="M26 0 L44 0 L26 26 L44 26" />
+    </g>
+  </g>
+</svg>

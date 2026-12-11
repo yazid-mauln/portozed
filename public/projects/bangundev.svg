@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#111827" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="810" fill="#FFFFFF"/>
+  <rect width="1200" height="810" fill="url(#grid)"/>
+  <rect x="2" y="2" width="1196" height="806" rx="14" stroke="#111827" stroke-opacity="0.12" stroke-width="2"/>
+
+  <line x1="96" y1="88" x2="1104" y2="88" stroke="#111827" stroke-opacity="0.12" stroke-width="1.5"/>
+  <text x="96" y="122" fill="#1D5CE5" font-family="system-ui, sans-serif" font-size="18" font-weight="500">BangunDev · React.js and REST API</text>
+  <text x="1104" y="122" text-anchor="end" fill="#5A6577" font-family="monospace" font-size="15">04/2025 · Frontend</text>
+
+  <!-- Browser frame -->
+  <rect x="96" y="176" width="564" height="510" rx="12" fill="#FFFFFF" stroke="#111827" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="96" y="176" width="564" height="52" rx="12" fill="#F5F7FA"/>
+  <line x1="96" y1="228" x2="660" y2="228" stroke="#111827" stroke-opacity="0.09" stroke-width="1.5"/>
+  <circle cx="126" cy="202" r="5" fill="#CBD5E1"/>
+  <circle cx="146" cy="202" r="5" fill="#CBD5E1"/>
+  <circle cx="166" cy="202" r="5" fill="#CBD5E1"/>
+  <text x="196" y="207" fill="#5A6577" font-family="monospace" font-size="14">bangundev / responsive-ui</text>
+
+  <rect x="128" y="260" width="236" height="160" rx="8" fill="#F5F7FA" stroke="#111827" stroke-opacity="0.1"/>
+  <rect x="392" y="260" width="236" height="160" rx="8" fill="#F5F7FA" stroke="#111827" stroke-opacity="0.1"/>
+  <rect x="128" y="448" width="500" height="202" rx="8" fill="#FFFFFF" stroke="#1D5CE5" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="154" y="490" fill="#1D5CE5" font-family="system-ui, sans-serif" font-size="16" font-weight="500">Component tree · Dynamic state</text>
+  <rect x="154" y="520" width="360" height="16" rx="4" fill="#111827" fill-opacity="0.8"/>
+  <rect x="154" y="556" width="280" height="16" rx="4" fill="#1D5CE5" fill-opacity="0.75"/>
+  <rect x="154" y="592" width="420" height="16" rx="4" fill="#ECEFF4"/>
+
+  <!-- API connector -->
+  <line x1="660" y1="430" x2="764" y2="430" stroke="#1D5CE5" stroke-width="2" stroke-dasharray="8 6"/>
+  <polygon points="756,422 772,430 756,438" fill="#1D5CE5"/>
+
+  <rect x="774" y="220" width="330" height="420" rx="12" fill="#FFFFFF" stroke="#111827" stroke-opacity="0.14" stroke-width="1.5"/>
+  <rect x="774" y="220" width="330" height="54" rx="12" fill="#111827"/>
+  <text x="802" y="253" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="500">REST API payload</text>
+  <text x="802" y="324" fill="#111827" font-family="monospace" font-size="15" font-weight="500">GET /api/v1/projects</text>
+  <text x="802" y="366" fill="#15803D" font-family="monospace" font-size="15">status: 200 OK</text>
+  <text x="802" y="408" fill="#5A6577" font-family="monospace" font-size="14">render: dynamic</text>
+  <text x="802" y="448" fill="#5A6577" font-family="monospace" font-size="14">layout: responsive</text>
+  <rect x="802" y="508" width="274" height="84" rx="8" fill="#F5F7FA" stroke="#111827" stroke-opacity="0.12"/>
+  <text x="826" y="556" fill="#111827" font-family="system-ui, sans-serif" font-size="17" font-weight="500">Connected · Live data</text>
+</svg>
