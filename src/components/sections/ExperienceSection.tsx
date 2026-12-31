@@ -99,7 +99,7 @@ export function ExperienceSection() {
                         <span>
                           {item.isCurrent
                             ? t("Current", "Saat ini")
-                            : item.tags[0]}
+                            : item.badge}
                         </span>
                         <span
                           aria-hidden="true"

@@ -258,7 +258,7 @@ export function ContactSection() {
     }
   };
 
-  const handleValidateAndDispatch = (): boolean => {
+  const validateForm = (): boolean => {
     const nextErrors = validateFields(fields);
     if (Object.keys(nextErrors).length > 0) {
       setErrorCodes(nextErrors);
@@ -267,8 +267,13 @@ export function ContactSection() {
       document.getElementById(`contact-${firstKey}`)?.focus();
       return false;
     }
-
     setErrorCodes({});
+    return true;
+  };
+
+  const handleValidateAndDispatch = (): boolean => {
+    if (!validateForm()) return false;
+
     const subjectParam = encodeURIComponent(fields.subject.trim());
     const bodyParam = encodeURIComponent(
       `Hi Yazid,\n\n${fields.message.trim()}\n\nBest regards,\n${fields.name.trim()}\n(${fields.email.trim()})`
@@ -292,14 +297,7 @@ export function ContactSection() {
   };
 
   const handleCopyDraft = async () => {
-    const nextErrors = validateFields(fields);
-    if (Object.keys(nextErrors).length > 0) {
-      setErrorCodes(nextErrors);
-      setSubmitStatus("idle");
-      const firstKey = Object.keys(nextErrors)[0] as keyof FormFields;
-      document.getElementById(`contact-${firstKey}`)?.focus();
-      return;
-    }
+    if (!validateForm()) return;
 
     try {
       const ok = await copyTextSafe(buildDraftText());

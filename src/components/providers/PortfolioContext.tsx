@@ -21,7 +21,7 @@ import {
 import type { Locale, ThemeBand } from "@/data/portfolio";
 import { shouldLenisPrevent } from "@/lib/portfolioLogic";
 
-export const THEME_HEX: Record<ThemeBand, string> = {
+const THEME_HEX: Record<ThemeBand, string> = {
   paper: "#f4f0e8",
   mint: "#efe3d0",
   "paper-2": "#fdfbf7",

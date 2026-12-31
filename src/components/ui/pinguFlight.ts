@@ -7,7 +7,9 @@
 
 import {
   createBoneBinder,
+  createPinguRenderer,
   disposeThreeTree,
+  getPinguDpr,
   normalizePinguModel,
 } from "@/lib/threePingu";
 
@@ -60,16 +62,7 @@ export async function createPinguFlight(
     import("three/examples/jsm/loaders/GLTFLoader.js"),
   ]);
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: "high-performance",
-  });
-  renderer.setClearColor(0x000000, 0);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  const renderer = createPinguRenderer(THREE, canvas, 1.15);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
@@ -125,8 +118,7 @@ export async function createPinguFlight(
   const handleResize = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, w >= 1024 ? 2 : 1.5);
-    renderer.setPixelRatio(dpr);
+    renderer.setPixelRatio(getPinguDpr());
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();

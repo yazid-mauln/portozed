@@ -13,13 +13,13 @@ import {
   type Ref,
 } from "react";
 
-export type DartState = "idle" | "folding" | "sent" | "resetting";
+type DartState = "idle" | "folding" | "sent" | "resetting";
 
 export interface DartSendButtonHandle {
   trigger: () => void;
 }
 
-export interface DartSendButtonProps {
+interface DartSendButtonProps {
   /** The button's visible text. */
   label?: string;
   /** Accessible name. Should contain the visible label. */

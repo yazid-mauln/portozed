@@ -8,7 +8,10 @@ import { BOTANICAL_EASE } from "@/components/motion/KineticPrimitives";
 import { playPinguSound } from "@/lib/pinguAudio";
 import {
   createBoneBinder,
+  createPinguRenderer,
   disposeThreeTree,
+  getPinguDpr,
+  isSaveDataEnabled,
   normalizePinguModel,
 } from "@/lib/threePingu";
 
@@ -101,10 +104,6 @@ export function PinguFloatCanvas({ onFallback }: PinguFloatCanvasProps) {
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    const conn = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-
     let disposed = false;
     let rafId = 0;
     let resizeObserver: ResizeObserver | null = null;
@@ -133,7 +132,7 @@ export function PinguFloatCanvas({ onFallback }: PinguFloatCanvasProps) {
     };
 
     const init = async () => {
-      if (conn?.saveData) {
+      if (isSaveDataEnabled()) {
         await Promise.resolve();
         triggerFallback();
         return;
@@ -149,12 +148,7 @@ export function PinguFloatCanvas({ onFallback }: PinguFloatCanvasProps) {
 
         let webglRenderer: InstanceType<typeof THREE.WebGLRenderer>;
         try {
-          webglRenderer = new THREE.WebGLRenderer({
-            canvas: canvasRef.current,
-            antialias: true,
-            alpha: true,
-            powerPreference: "high-performance",
-          });
+          webglRenderer = createPinguRenderer(THREE, canvasRef.current, 1.12);
           renderer = webglRenderer;
         } catch {
           triggerFallback();
@@ -166,15 +160,7 @@ export function PinguFloatCanvas({ onFallback }: PinguFloatCanvasProps) {
           triggerFallback();
         };
         canvas.addEventListener("webglcontextlost", onContextLost);
-
-        const getDprCap = () => (window.innerWidth >= 1024 ? 2 : 1.5);
-        webglRenderer.setClearColor(0x000000, 0);
-        webglRenderer.setPixelRatio(
-          Math.min(window.devicePixelRatio || 1, getDprCap())
-        );
-        webglRenderer.outputColorSpace = THREE.SRGBColorSpace;
-        webglRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-        webglRenderer.toneMappingExposure = 1.12;
+        webglRenderer.setPixelRatio(getPinguDpr());
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
@@ -233,9 +219,7 @@ export function PinguFloatCanvas({ onFallback }: PinguFloatCanvasProps) {
           if (!el) return;
           const w = Math.max(1, el.clientWidth);
           const h = Math.max(1, el.clientHeight);
-          webglRenderer.setPixelRatio(
-            Math.min(window.devicePixelRatio || 1, getDprCap())
-          );
+          webglRenderer.setPixelRatio(getPinguDpr());
           webglRenderer.setSize(w, h, false);
           camera.aspect = w / h;
 

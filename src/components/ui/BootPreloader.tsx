@@ -16,6 +16,7 @@ import {
   type PinguFlightController,
 } from "@/components/ui/pinguFlight";
 import { playPinguSound, unlockPinguAudio } from "@/lib/pinguAudio";
+import { isSaveDataEnabled } from "@/lib/threePingu";
 
 export function BootPreloader() {
   const prefersReduced = useReducedMotion();
@@ -42,10 +43,7 @@ export function BootPreloader() {
     html.style.overflow = "hidden";
     window.scrollTo(0, 0);
 
-    const conn = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    const saveData = Boolean(conn?.saveData);
+    const saveData = isSaveDataEnabled();
 
     let disposed = false;
     let cancelled = false;

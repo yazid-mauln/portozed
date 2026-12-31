@@ -12,12 +12,41 @@ const TEXTURE_KEYS = [
   "envMap",
 ] as const;
 
-export interface BoneBinding {
+interface BoneBinding {
   bone: ThreeNS.Object3D;
   baseQ: ThreeNS.Quaternion;
   axisX: ThreeNS.Vector3;
   axisY: ThreeNS.Vector3;
   axisZ: ThreeNS.Vector3;
+}
+
+export function isSaveDataEnabled(): boolean {
+  const conn = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection;
+  return Boolean(conn?.saveData);
+}
+
+export function getPinguDpr(): number {
+  return Math.min(window.devicePixelRatio || 1, window.innerWidth >= 1024 ? 2 : 1.5);
+}
+
+export function createPinguRenderer(
+  THREE: typeof ThreeNS,
+  canvas: HTMLCanvasElement,
+  exposure: number
+): ThreeNS.WebGLRenderer {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+  });
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = exposure;
+  return renderer;
 }
 
 /** Normalize scale to targetHeight, center at origin, and clamp material roughness. */

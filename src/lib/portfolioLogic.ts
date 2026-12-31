@@ -1,5 +1,5 @@
 export const BOARD = { w: 2960, h: 1700 } as const;
-export const INTRO_PIN: readonly [number, number] = [855, 670];
+const INTRO_PIN: readonly [number, number] = [855, 670];
 
 export interface BoardPlacement {
   id: string;
@@ -53,7 +53,7 @@ const REST_DISTANCES: number[] = (() => {
   return dists;
 })();
 
-export interface CordSegment {
+interface CordSegment {
   d: string;
   shadowD: string;
   strokeWidth: number;

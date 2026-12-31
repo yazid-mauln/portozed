@@ -2,12 +2,12 @@ export type Locale = "en" | "id";
 
 export type ThemeBand = "paper" | "mint" | "paper-2" | "sage" | "pine";
 
-export interface LocalizedText {
+interface LocalizedText {
   en: string;
   id: string;
 }
 
-export interface NavItem {
+interface NavItem {
   id: string;
   label: LocalizedText;
   index: string;
@@ -19,7 +19,7 @@ export interface TechBadgeItem {
   group: "core" | "tools";
 }
 
-export interface TelemetryItem {
+interface TelemetryItem {
   prefix: string;
   code: string;
   tag: LocalizedText;
@@ -49,7 +49,7 @@ export interface ProjectItem {
   pendingNote: LocalizedText;
 }
 
-export interface EducationItem {
+interface EducationItem {
   id: string;
   institution: string;
   program: LocalizedText;
@@ -62,7 +62,7 @@ export interface EducationItem {
   };
 }
 
-export interface CertificateItem {
+interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
@@ -71,14 +71,14 @@ export interface CertificateItem {
   verificationUrl: string | null;
 }
 
-export interface ExperienceItem {
+interface ExperienceItem {
   id: string;
   company: string;
   role: LocalizedText;
   period: LocalizedText;
   isCurrent: boolean;
   projectTag: LocalizedText;
-  tags: string[];
+  badge?: string;
   bullets: {
     en: string[];
     id: string[];
@@ -86,14 +86,20 @@ export interface ExperienceItem {
   footnote?: LocalizedText;
 }
 
-export interface SocialProfile {
+interface SocialProfile {
   id: string;
   label: string;
   url: string | null;
 }
 
 export const SITE_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yazidmaulana.dev",
+  baseUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "https://yazidmaulana.dev"),
   title: "Yazid Maulana Rizky | Software Engineer",
   description:
     "Yazid Maulana Rizky, Software Engineer in Jakarta. Builds Laravel and React web apps, connected IoT tools, and interactive web interfaces.",
@@ -546,7 +552,6 @@ export const EXPERIENCE: ExperienceItem[] = [
       en: "Enterprise Web Platform",
       id: "Platform Web Enterprise",
     },
-    tags: ["Fullstack", "Enterprise", "Production"],
     bullets: {
       en: [
         "Build new features and keep an enterprise web platform running in daily production.",
@@ -579,7 +584,6 @@ export const EXPERIENCE: ExperienceItem[] = [
       en: "Web & Social Media Marketing",
       id: "Pemasaran Web & Media Sosial",
     },
-    tags: ["Leadership", "Web", "Comms"],
     bullets: {
       en: [
         "Guide marketing communications planning and weekly execution for foundation programs.",
@@ -606,7 +610,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       en: "Laravel (PHP) Backend",
       id: "Backend Laravel (PHP)",
     },
-    tags: ["Laravel", "PHP", "API"],
+    badge: "Laravel",
     bullets: {
       en: [
         "Assisted backend development in Laravel (PHP) for internal service workflows.",

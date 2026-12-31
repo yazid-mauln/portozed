@@ -4,7 +4,7 @@
  * playbackRate nuance per gesture, falling back cleanly to HTMLAudioElement.
  */
 
-export type PinguSoundKind = "wave" | "jump" | "bow" | "twirl" | "opening";
+type PinguSoundKind = "wave" | "jump" | "bow" | "twirl" | "opening";
 
 const AUDIO_SRC = "/audio/noot-noot.mp3";
 
