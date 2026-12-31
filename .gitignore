@@ -46,8 +46,19 @@ next-env.d.ts
 # gitignore
 .gitignore
 
-# agents
+# agents & local AI tooling / audits / docs (not needed for deploy)
 /agents
+/.agents/
+/.shots/
+/.taste-skill/
+/anti-slop/
+/.antislop-pixel/
+/docs/
 
-#graphify
+# local editor & OS files
+/.vscode/
+/.idea/
+Thumbs.db
+
+# graphify
 /graphify*

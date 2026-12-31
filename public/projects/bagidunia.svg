@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="810" viewBox="0 0 1200 810" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#161412" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="810" fill="#FDFBF7"/>
+  <rect width="1200" height="810" fill="url(#grid)"/>
+  <rect x="2" y="2" width="1196" height="806" rx="14" stroke="#161412" stroke-opacity="0.14" stroke-width="2"/>
+
+  <line x1="96" y1="88" x2="1104" y2="88" stroke="#161412" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="96" y="122" fill="#A93E18" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Bagi Dunia Foundation · Company Profile</text>
+  <text x="1104" y="122" text-anchor="end" fill="#574F48" font-family="monospace" font-size="15">Organization web platform</text>
+
+  <!-- Main Company Profile Frame -->
+  <rect x="96" y="170" width="1008" height="534" rx="14" fill="#FDFBF7" stroke="#161412" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="96" y="170" width="1008" height="52" rx="14" fill="#F4F0E8"/>
+  <line x1="96" y1="222" x2="1104" y2="222" stroke="#161412" stroke-opacity="0.1" stroke-width="1.5"/>
+  <circle cx="128" cy="196" r="5" fill="#BFB5A8"/>
+  <circle cx="148" cy="196" r="5" fill="#BFB5A8"/>
+  <circle cx="168" cy="196" r="5" fill="#BFB5A8"/>
+  <text x="200" y="201" fill="#574F48" font-family="monospace" font-size="14">bagidunia / company-profile</text>
+  <rect x="964" y="182" width="112" height="28" rx="14" fill="#161412"/>
+  <text x="1020" y="200" text-anchor="middle" fill="#EFE3D0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Get Involved</text>
+
+  <!-- Hero Banner -->
+  <rect x="132" y="252" width="936" height="190" rx="12" fill="#161412"/>
+  <text x="168" y="298" fill="#E09B6B" font-family="monospace" font-size="13" font-weight="600">FOUNDATION PROFILE · COMMUNITY IMPACT</text>
+  <text x="168" y="346" fill="#EFE3D0" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Bagi Dunia Foundation</text>
+  <text x="168" y="382" fill="#BFB5A8" font-family="system-ui, sans-serif" font-size="16">Mission, social initiatives, and transparent organizational storytelling</text>
+  <rect x="168" y="400" width="132" height="26" rx="13" fill="#EFE3D0"/>
+  <text x="234" y="417" text-anchor="middle" fill="#161412" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Our Programs</text>
+  <circle cx="964" cy="346" r="58" fill="#A93E18" fill-opacity="0.45"/>
+  <circle cx="964" cy="346" r="34" fill="#E09B6B" fill-opacity="0.35"/>
+
+  <!-- 3 Pillar Cards -->
+  <rect x="132" y="468" width="294" height="202" rx="10" fill="#F4F0E8" stroke="#161412" stroke-opacity="0.1"/>
+  <text x="156" y="504" fill="#A93E18" font-family="monospace" font-size="12" font-weight="600">01 · ABOUT</text>
+  <text x="156" y="536" fill="#161412" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Vision &amp; Mission</text>
+  <rect x="156" y="560" width="220" height="10" rx="4" fill="#161412" fill-opacity="0.14"/>
+  <rect x="156" y="582" width="184" height="10" rx="4" fill="#161412" fill-opacity="0.1"/>
+  <rect x="156" y="616" width="110" height="28" rx="6" fill="#EFE3D0"/>
+  <text x="211" y="634" text-anchor="middle" fill="#161412" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Foundation</text>
+
+  <rect x="453" y="468" width="294" height="202" rx="10" fill="#EAE4D9" stroke="#161412" stroke-opacity="0.1"/>
+  <text x="477" y="504" fill="#A93E18" font-family="monospace" font-size="12" font-weight="600">02 · INITIATIVES</text>
+  <text x="477" y="536" fill="#161412" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Active Programs</text>
+  <rect x="477" y="560" width="224" height="10" rx="4" fill="#161412" fill-opacity="0.14"/>
+  <rect x="477" y="582" width="192" height="10" rx="4" fill="#161412" fill-opacity="0.1"/>
+  <rect x="477" y="616" width="118" height="28" rx="6" fill="#161412"/>
+  <text x="536" y="634" text-anchor="middle" fill="#EFE3D0" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Campaigns</text>
+
+  <rect x="774" y="468" width="294" height="202" rx="10" fill="#F4F0E8" stroke="#161412" stroke-opacity="0.1"/>
+  <text x="798" y="504" fill="#A93E18" font-family="monospace" font-size="12" font-weight="600">03 · ENGAGEMENT</text>
+  <text x="798" y="536" fill="#161412" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Partner &amp; Contact</text>
+  <rect x="798" y="560" width="210" height="10" rx="4" fill="#161412" fill-opacity="0.14"/>
+  <rect x="798" y="582" width="176" height="10" rx="4" fill="#161412" fill-opacity="0.1"/>
+  <rect x="798" y="616" width="124" height="28" rx="6" fill="#EFE3D0"/>
+  <text x="860" y="634" text-anchor="middle" fill="#161412" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Collaborate</text>
+</svg>

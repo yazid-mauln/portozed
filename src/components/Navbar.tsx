@@ -1,33 +1,65 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { NAV_ITEMS } from "@/data/portfolio";
-import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
+import { usePortfolio } from "@/components/providers/PortfolioContext";
+import {
+  BOTANICAL_EASE,
+  RollText,
+} from "@/components/motion/KineticPrimitives";
+
+function YzMonogram({ dark }: { dark: boolean }) {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-7 w-7 shrink-0"
+    >
+      <rect
+        width="64"
+        height="64"
+        rx="16"
+        fill={dark ? "#F4ECE1" : "#161412"}
+      />
+      <path
+        d="M12 16 H48 L22 48 H12 L34 23 H12 Z"
+        fill={dark ? "#161412" : "#F4ECE1"}
+      />
+      <path
+        d="M24 23 L32 34 L48 16 H52 L32 41 L20 23 Z"
+        fill={dark ? "#A93E18" : "#E09B6B"}
+      />
+      <path
+        d="M35 48 H52 V41 H41 Z"
+        fill={dark ? "#A93E18" : "#E09B6B"}
+      />
+    </svg>
+  );
+}
 
 export function Navbar() {
+  const { lang, setLang, t, activeTheme, scrollToTarget } = usePortfolio();
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
-  const headerRef = useRef<HTMLElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
 
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const isPine = activeTheme === "pine";
 
-  // Position-based active section detection handles tall pinned runways reliably
   useEffect(() => {
     let rafId = 0;
 
-    const updateActiveSection = () => {
+    const syncScroll = () => {
       rafId = 0;
-      const threshold = 160;
-      let current = NAV_ITEMS[0].id;
+      setScrolled(window.scrollY > 40);
 
+      const threshold = 180;
+      let current = NAV_ITEMS[0].id;
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (!el) continue;
@@ -48,219 +80,238 @@ export function Navbar() {
 
     const onScroll = () => {
       if (rafId) return;
-      rafId = window.requestAnimationFrame(updateActiveSection);
+      rafId = requestAnimationFrame(syncScroll);
     };
 
-    updateActiveSection();
+    syncScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
-      window.cancelAnimationFrame(rafId);
+      cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
+    if (!menuOpen) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        menuBtnRef.current?.focus();
       }
     };
 
-    const handlePointerDown = (event: PointerEvent) => {
+    const onPointerDown = (e: PointerEvent) => {
       if (
-        headerRef.current &&
-        event.target instanceof Node &&
-        !headerRef.current.contains(event.target)
+        navRef.current &&
+        e.target instanceof Node &&
+        !navRef.current.contains(e.target)
       ) {
         setMenuOpen(false);
       }
     };
 
     const mq = window.matchMedia("(min-width: 768px)");
-    const handleMediaChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false);
+    const onMq = (e: MediaQueryListEvent) => {
+      if (e.matches) setMenuOpen(false);
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("pointerdown", handlePointerDown);
-    mq.addEventListener("change", handleMediaChange);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    mq.addEventListener("change", onMq);
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("pointerdown", handlePointerDown);
-      mq.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+      mq.removeEventListener("change", onMq);
     };
   }, [menuOpen]);
 
-  const handleNavClick = (sectionId: string) => {
-    setActiveId(sectionId);
+  const handleJump = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    setActiveId(id);
     setMenuOpen(false);
+    scrollToTarget(`#${id}`);
 
-    const target = document.getElementById(sectionId);
+    const target = document.getElementById(id);
     if (target) {
       window.setTimeout(() => {
         target.focus({ preventScroll: true });
-      }, 150);
+      }, 220);
     }
   };
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md"
-    >
-      <div className="flex h-16 w-full items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        <a
-          href="#home"
-          onClick={() => handleNavClick("home")}
-          aria-label="Back to home"
-          className="inline-flex min-h-11 min-w-0 items-center rounded-lg transition-opacity duration-150 hover:opacity-80"
-        >
-          <Image
-            src="/logo.png"
-            alt=""
-            width={32}
-            height={32}
-            priority
-            className="h-8 w-8 shrink-0 rounded object-contain"
-          />
-        </a>
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 sm:px-5">
+      <nav
+        ref={navRef}
+        aria-label={t("Primary navigation", "Navigasi utama")}
+        className={`pointer-events-auto mx-auto rounded-[28px] border backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${
+          scrolled
+            ? "max-w-4xl shadow-[0_14px_40px_-20px_rgba(22,20,18,0.42)]"
+            : "max-w-6xl shadow-[0_6px_24px_-16px_rgba(22,20,18,0.18)]"
+        } ${
+          isPine
+            ? "border-[var(--mint)]/18 bg-[var(--pine)]/86 text-[var(--mint)]"
+            : "border-[var(--pine)]/12 bg-[var(--paper-2)]/86 text-[var(--pine)]"
+        }`}
+      >
+        <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-5 md:grid md:grid-cols-[1fr_auto_1fr]">
+          {/* Brand mark */}
+          <a
+            href="#home"
+            onClick={(e) => handleJump(e, "home")}
+            className="roll-host inline-flex min-h-11 items-center gap-2.5 justify-self-start rounded-full px-1.5 text-sm font-bold tracking-[-0.02em]"
+          >
+            <YzMonogram dark={isPine} />
+            <RollText>Yazid</RollText>
+          </a>
 
-        {/* Quiet desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          {/* Centered desktop nav links */}
+          <ul className="hidden items-center justify-center gap-1 justify-self-center md:flex">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => handleNavClick(item.id)}
+                    onClick={(e) => handleJump(e, item.id)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative inline-flex min-h-11 items-center rounded-lg px-3.5 py-2 text-sm transition-colors duration-150 ${
+                    className={`roll-host relative inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 text-[13.5px] transition-colors duration-200 ${
                       isActive
-                        ? "font-medium text-[var(--ink-primary)]"
-                        : "font-normal text-[var(--ink-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink-primary)]"
+                        ? isPine
+                          ? "font-semibold text-[var(--pine)]"
+                          : "font-semibold text-[var(--mint)]"
+                        : isPine
+                          ? "text-[var(--mint)]/75 hover:text-[var(--mint)]"
+                          : "text-[var(--fog)] hover:text-[var(--pine)]"
                     }`}
                   >
-                    <span>{item.label}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="navbar-active-indicator"
-                        transition={{
-                          duration: 0.22,
-                          ease: EDITORIAL_EASE,
-                        }}
-                        className="absolute inset-x-3.5 bottom-1.5 h-0.5 rounded-full bg-[var(--accent)]"
+                        layoutId="nav-pill-active"
+                        transition={{ duration: 0.32, ease: BOTANICAL_EASE }}
+                        className={`absolute inset-0 rounded-full ${
+                          isPine ? "bg-[var(--mint)]" : "bg-[var(--pine)]"
+                        }`}
                         aria-hidden="true"
                       />
                     )}
+                    <span className="relative z-10">
+                      <RollText>{item.label[lang]}</RollText>
+                    </span>
                   </a>
                 </li>
               );
             })}
           </ul>
-        </nav>
 
-        {/* Quiet mobile menu trigger */}
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[var(--border-control)] bg-white px-3 text-sm font-medium text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] active:bg-[var(--surface-elevated)] md:hidden"
-        >
-          <span>{menuOpen ? "Close" : "Menu"}</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            {menuOpen ? (
-              <path
-                d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            ) : (
-              <path
-                d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-            )}
-          </svg>
-        </button>
-      </div>
+          {/* Right controls: EN|ID toggle + Mobile trigger */}
+          <div className="flex items-center justify-end gap-2 justify-self-end">
 
-      {/* Subtle 2px Cobalt scroll-progress hairline */}
-      <div
-        className="h-0.5 w-full bg-[var(--border-subtle)]"
-        aria-hidden="true"
-      >
-        <motion.div
-          className="h-full origin-left bg-[var(--accent)]"
-          style={{ scaleX: smoothProgress }}
-        />
-      </div>
+            <div
+              role="group"
+              aria-label={t("Language selector", "Pilihan bahasa")}
+              className={`inline-flex items-center rounded-full border p-0.5 font-mono text-[11px] font-medium ${
+                isPine
+                  ? "border-[var(--mint)]/22 bg-[var(--pine-2)]/40"
+                  : "border-[var(--pine)]/15 bg-[var(--paper)]/80"
+              }`}
+            >
+              {(["en", "id"] as const).map((code) => {
+                const active = lang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLang(code)}
+                    aria-pressed={active}
+                    className={`min-h-11 min-w-11 rounded-full px-2.5 uppercase transition-colors duration-200 md:min-h-10 md:min-w-10 ${
+                      active
+                        ? isPine
+                          ? "bg-[var(--mint)] font-semibold text-[var(--pine)]"
+                          : "bg-[var(--pine)] font-semibold text-[var(--mint)]"
+                        : isPine
+                          ? "text-[var(--mint)]/70 hover:text-[var(--mint)]"
+                          : "text-[var(--fog)] hover:text-[var(--pine)]"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                );
+              })}
+            </div>
 
-      {/* Accessible mobile drawer panel */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            key="mobile-nav-drawer"
-            id="mobile-nav-drawer"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-            className="overflow-hidden border-b border-[var(--border-subtle)] bg-white shadow-[0_12px_28px_rgba(17,24,39,0.08)] md:hidden"
-          >
-            <div className="px-5 py-3">
-              <ul className="flex flex-col gap-1">
+            <button
+              ref={menuBtnRef}
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={
+                menuOpen
+                  ? t("Close navigation menu", "Tutup menu navigasi")
+                  : t("Open navigation menu", "Buka menu navigasi")
+              }
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 text-xs font-semibold transition-colors md:hidden ${
+                isPine
+                  ? "border-[var(--mint)]/25 bg-[var(--pine)] text-[var(--mint)]"
+                  : "border-[var(--pine)]/20 bg-[var(--paper-2)] text-[var(--pine)]"
+              }`}
+            >
+              {menuOpen ? t("Close", "Tutup") : "Menu"}
+            </button>
+          </div>
+        </div>
+
+        {/* Accessible Mobile Dropdown */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id="mobile-nav-drawer"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.24, ease: BOTANICAL_EASE }}
+              className={`overflow-hidden border-t md:hidden ${
+                isPine
+                  ? "border-[var(--mint)]/15"
+                  : "border-[var(--pine)]/10"
+              }`}
+            >
+              <ul className="flex flex-col gap-1 px-3 py-3">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeId === item.id;
                   return (
                     <li key={item.id}>
                       <a
                         href={`#${item.id}`}
-                        onClick={() => handleNavClick(item.id)}
+                        onClick={(e) => handleJump(e, item.id)}
                         aria-current={isActive ? "location" : undefined}
-                        className={`flex min-h-11 items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                        className={`flex min-h-11 items-center justify-between rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors ${
                           isActive
-                            ? "bg-[var(--surface-elevated)] font-medium text-[var(--ink-primary)]"
-                            : "text-[var(--ink-secondary)] hover:bg-[var(--surface-elevated)] hover:text-[var(--ink-primary)]"
+                            ? isPine
+                              ? "bg-[var(--mint)] text-[var(--pine)]"
+                              : "bg-[var(--pine)] text-[var(--mint)]"
+                            : isPine
+                              ? "text-[var(--mint)]/85 hover:bg-[var(--mint)]/10"
+                              : "text-[var(--pine)] hover:bg-[var(--paper)]"
                         }`}
                       >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span
-                            className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                            aria-hidden="true"
-                          />
-                        )}
+                        <span>{item.label[lang]}</span>
+                        <span className="font-mono text-xs opacity-60">
+                          {item.index}
+                        </span>
                       </a>
                     </li>
                   );
                 })}
               </ul>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
     </header>
   );
 }

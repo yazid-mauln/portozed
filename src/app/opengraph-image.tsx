@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          backgroundColor: "#F5F7FA",
-          color: "#111827",
+          backgroundColor: "#161412",
+          color: "#F4ECE1",
           fontFamily: "sans-serif",
         }}
       >
@@ -29,25 +29,25 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid #D1D8E3",
+            borderBottom: "1px solid rgba(244, 236, 225, 0.2)",
             paddingBottom: "20px",
             fontSize: "20px",
-            color: "#4B5565",
+            color: "#BFB5A8",
             fontWeight: 500,
           }}
         >
-          <span style={{ color: "#1D5CE5", fontWeight: 600 }}>YZ</span>
-          <span>BINUS University · Network Technologies</span>
+          <span style={{ color: "#F4ECE1", fontWeight: 700 }}>YZ</span>
+          <span>BINUS University · Network Technology</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "72px",
-              fontWeight: 500,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.04,
-              color: "#111827",
+              fontSize: "74px",
+              fontWeight: 800,
+              letterSpacing: "-0.04em",
+              lineHeight: 1.0,
+              color: "#F4ECE1",
             }}
           >
             {PROFILE.name}
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "28px",
-              color: "#4B5565",
+              color: "#BFB5A8",
               lineHeight: 1.35,
             }}
           >
@@ -69,15 +69,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #D1D8E3",
+            borderTop: "1px solid rgba(244, 236, 225, 0.2)",
             paddingTop: "20px",
             fontSize: "20px",
-            color: "#5A6577",
+            color: "#BFB5A8",
             fontWeight: 500,
           }}
         >
-          <span>Danadyaksa · Dybro · BangunDev · Jenius</span>
-          <span style={{ color: "#1D5CE5" }}>yazid.mauln@gmail.com</span>
+          <span>Danadyaksa · Dybro · Bagi Dunia · Anized · +2</span>
+          <span style={{ color: "#E09B6B" }}>yazid.mauln@gmail.com</span>
         </div>
       </div>
     ),
